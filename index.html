@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="قائمة صور ونصوص تعمل دون اتصال بالإنترنت">
+  <title>قائمتي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">ق</div>
+      <div class="brand-copy"><p class="eyebrow">مساحة الأشياء المهمة</p><h1>قائمتي</h1></div>
+      <div class="connection" id="connection-status"><span class="status-dot"></span><span id="connection-label">متصل</span></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="list-heading">
+        <div><p class="eyebrow">كل ما تريد تذكّره</p><h2 id="list-heading">أشيائي المحفوظة</h2></div>
+        <span class="count-pill" id="item-count">٠ عناصر</span>
+      </section>
+      <p class="helper-copy">أضف صورةً ونصًا لكل شيء، وستبقى قائمتك معك حتى دون إنترنت.</p>
+      <section id="items-list" class="items-list" aria-live="polite" aria-label="عناصر القائمة"></section>
+      <section id="empty-state" class="empty-state" hidden>
+        <div class="empty-art" aria-hidden="true"><span>✳</span><span>＋</span></div>
+        <h3>قائمتك تبدأ من هنا</h3><p>أضف أول شيء تريد الاحتفاظ به، بصورة أو اثنتين وملاحظة صغيرة.</p>
+        <button class="text-action" id="empty-add" type="button">أضف أول عنصر <span aria-hidden="true">←</span></button>
+      </section>
+    </main>
+
+    <footer class="footer-note"><span class="lock-icon" aria-hidden="true">◈</span> محفوظة على هذا الجهاز</footer>
+  </div>
+
+  <button class="add-button" id="open-add" type="button" aria-label="إضافة عنصر جديد"><span aria-hidden="true">+</span></button>
+
+  <dialog id="add-dialog" class="add-dialog">
+    <form id="add-form">
+      <div class="dialog-heading"><div><p class="eyebrow">إضافة إلى قائمتك</p><h2>عنصر جديد</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="إغلاق">×</button></div>
+      <label class="field-label" for="item-text">النص <span>مطلوب</span></label>
+      <textarea id="item-text" name="text" rows="3" maxlength="500" placeholder="اكتب ملاحظة أو اسم الشيء..." required></textarea>
+      <div class="image-fields">
+        <label class="upload-field" for="main-image"><span class="upload-preview" id="main-preview"><span>＋</span></span><span class="upload-title">الصورة الرئيسية</span><span class="upload-hint">اختياري · اضغط للاختيار</span><input id="main-image" type="file" accept="image/*"></label>
+        <label class="upload-field" for="side-image"><span class="upload-preview" id="side-preview"><span>＋</span></span><span class="upload-title">صورة إضافية</span><span class="upload-hint">اختياري · اضغط للاختيار</span><input id="side-image" type="file" accept="image/*"></label>
+      </div>
+      <div class="form-actions"><button class="secondary-button" id="cancel-add" type="button">إلغاء</button><button class="primary-button" id="save-item" type="submit">حفظ العنصر <span aria-hidden="true">←</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
